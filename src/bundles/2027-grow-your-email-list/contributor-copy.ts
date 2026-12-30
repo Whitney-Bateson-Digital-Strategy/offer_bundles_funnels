@@ -3,8 +3,10 @@ import { settings as s } from "./settings";
 // <em> is the highlighted italic phrase in a heading and <b> is bold.
 export const contributor = {
   eyebrow: "Call for contributors · February 22–28, 2027",
-  headline: "Grow your email list by sharing something you've <em>already created.</em>",
-  intro: `We're looking for contributors for the <b>${s.name}</b>, a free collection of resources for dietitians, therapists, coaches and other service providers who want to grow their email lists and turn subscribers into clients.`,
+  headline: "The Grow Your Email List Bundle",
+  subhead: "A week dedicated to helping service providers grow their audience and their business.",
+  intro: "We're bringing together business experts, educators and creators to offer a free collection of courses, templates, trainings and resources that help dietitians, therapists, coaches and other service providers build, nurture and grow their email lists.",
+  invite: "Have a digital product that could help? We'd love for you to be part of it.",
   facesText: "Join more than 75 experts who've shared their resources",
   heroNote: "Free to participate · Just one form",
 
