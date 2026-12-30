@@ -1,0 +1,28 @@
+---
+// Public sign-up page. Turn on with pagesLive.signup in the bundle's settings.
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/shared/Header.astro";
+import Footer from "../components/shared/Footer.astro";
+import GiftList from "../components/bundle/GiftList.astro";
+import { settings as s } from "../bundles/current";
+if (!s.pagesLive.signup) return Astro.redirect("/contributor/");
+if (!s.forms.signup) throw new Error("Add forms.signup in the bundle's settings before turning the sign-up page on.");
+---
+<Layout title={s.name} description={`Free courses, templates and trainings for ${s.audience}, ${s.bundleDates}.`}>
+  <main>
+    <div class="ombre">
+      <Header />
+      <div class="wrap intro">
+        <h1>{s.name}</h1>
+        <p class="lead">Free courses, templates and trainings to help {s.audience} grow their email lists and attract more clients. Open {s.bundleDates}.</p>
+        <form action={s.forms.signup} method="post">
+          <label>First name <input name="fields[first_name]" autocomplete="given-name" required /></label>
+          <label>Email <input type="email" name="email_address" autocomplete="email" required /></label>
+          <button class="btn">Get the free gifts</button>
+        </form>
+      </div>
+    </div>
+    <div class="wrap"><GiftList /></div>
+  </main>
+  <Footer />
+</Layout>

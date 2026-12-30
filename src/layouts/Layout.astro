@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+import { settings } from "../bundles/current";
+interface Props { title: string; description: string; hidden?: boolean; }
+const { title, description, hidden = false } = Astro.props;
+const ga = settings.analyticsId;
+const preview = import.meta.env.PUBLIC_PREVIEW === "1";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {hidden && <meta name="robots" content="noindex, nofollow" />}
+    {!preview && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {!preview && <link rel="icon" href="https://whitneybateson.com/wp-content/uploads/2025/06/cropped-SubmarkBox-YellowOrange-300x300.png" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+    <slot name="head" />
+    {ga && !preview && (
+      <Fragment>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
+        <script is:inline define:vars={{ ga }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", ga);
+        </script>
+      </Fragment>
+    )}
+  </head>
+  <body><slot /></body>
+</html>

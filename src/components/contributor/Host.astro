@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+import photo from "../../assets/photo-host.jpg";
+import { settings as s, contributor as c } from "../../bundles/current";
+---
+<section>
+  <div class="wrap grid">
+    <div><h2>{c.hostTitle}</h2>{c.host.map((p) => <p set:html={p} />)}</div>
+    <div class="photo">
+      <Image class="me" src={photo} alt="Whitney smiling and pointing, surrounded by plants" widths={[500, 900, 1200]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
+      <img class="flower" src={s.art.flower} alt="" width="130" height="125" />
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+  h2 { margin-bottom: 18px; } 
+  .photo > :global(.me) { width: 100%; height: auto; border-radius: 22px; }
+  .photo { position: relative; } .flower { position: absolute; left: -44px; bottom: -36px; width: 130px; height: auto; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; gap: 44px; } .photo { order: -1; } .flower { width: 96px; left: -14px; bottom: -22px; } }
+</style>

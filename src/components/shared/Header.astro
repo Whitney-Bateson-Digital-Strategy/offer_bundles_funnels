@@ -1,0 +1,11 @@
+---
+import { Image } from "astro:assets";
+import script from "../../assets/wb-script.png";
+---
+<header class="wrap site-head">
+  <Image src={script} alt="Whitney Bateson" width={118} loading="eager" />
+  <slot />
+</header>
+<style>
+  .site-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 20px; }
+</style>

@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import photo from "../../assets/photo-fountain.jpg";
+import Cta from "./Cta.astro";
+import { settings as s, contributor as c } from "../../bundles/current";
+// Past contributors who said yes to being shown here. To remove someone, delete their photo from assets/faces.
+const faces = Object.values(import.meta.glob<{ default: ImageMetadata }>("../../assets/faces/*.jpg", { eager: true })).map((m) => m.default);
+---
+<div class="hero">
+  <div class="photo"><Image src={photo} alt="Whitney Bateson smiling by a fountain with her phone in her hand" widths={[800, 1300, 1900]} sizes="(max-width: 900px) 100vw, 64vw" loading="eager" fetchpriority="high" /></div>
+  <div class="wrap">
+    <div class="text">
+      <Image class="logo" src={s.logo} alt={s.name} width={760} loading="eager" />
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1 set:html={c.headline} />
+      <div class="when-open">
+        <p class="body" set:html={c.intro} />
+        <p class="note">{c.heroNote}</p>
+        <Cta />
+        {faces.length > 0 && <div class="faces"><span>{faces.map((f) => <Image src={f} alt="" width={112} height={112} loading="eager" />)}</span><p>{c.facesText}</p></div>}
+      </div>
+      <div class="when-closed">
+        <p class="body">Submissions closed on {s.deadlineShort}. Thank you to everyone who submitted a resource! Want to hear about the next bundle? Email us at <a href={`mailto:${s.email}`}>{s.email}</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dates when-open"><dl class="wrap">{c.dates.map((d) => <div><dt>{d.when}</dt><dd>{d.what}</dd></div>)}</dl></div>
+<style>
+  .dates { background: var(--peach); }
+  dl { max-width: 1240px; margin-block: 0; padding-block: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  dt { font: 400 20px/1.25 var(--display); font-variant-numeric: lining-nums; color: var(--teal); white-space: nowrap; } dd { margin: 2px 0 0; font-size: 15px; line-height: 1.4; }
+  @media (max-width: 900px) { dl { grid-template-columns: 1fr 1fr; gap: 16px 18px; } dt { font-size: 18px; } }
+  .hero { position: relative; background: #fff; }
+  .photo { position: absolute; inset: 0 0 0 40%; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 58% 30%; }
+  .photo::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 46%; background: linear-gradient(90deg, #fff 0%, #ffffffe6 26%, #ffffff80 58%, #fff0 100%); }
+  .hero .wrap { position: relative; max-width: 1240px; min-height: min(760px, calc(100svh - 126px)); display: grid; align-items: center; }
+  .text { max-width: 590px; padding-block: 30px 36px; }
+  .text :global(.logo) { width: 250px; height: auto; mix-blend-mode: multiply; margin-bottom: 26px; }
+  .body { font-size: 19px; line-height: 1.6; margin: 20px 0 26px; max-width: 28em; }
+  .note { font-size: 16px; font-weight: 600; color: var(--teal); margin: 0 0 16px; } .hero :global(.cta) { margin-inline: 0; align-items: flex-start; }
+  .faces { display: flex; align-items: center; gap: 14px; margin-top: 24px; } .faces span { display: flex; flex: none; } .faces p { margin: 0; font-size: 15px; line-height: 1.4; max-width: 13em; }
+  .faces :global(img) { width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff; } .faces :global(img + img) { margin-left: -13px; }
+  @media (max-width: 900px) {
+    .photo { position: relative; inset: auto; height: 340px; } .photo :global(img) { object-position: 60% 40%; }
+    .photo::after { inset: auto 0 0; width: auto; height: 34%; background: linear-gradient(0deg, #fff, #fff0); }
+    .faces { flex-wrap: wrap; gap: 8px; } .faces p { flex-basis: 100%; max-width: none; }
+    .hero .wrap { min-height: 0; } .text { padding-block: 6px 30px; } .text :global(.logo) { width: 190px; margin-bottom: 22px; }
+    .body { font-size: 17px; margin: 16px 0 22px; }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+// Gift claim page, linked from the Kit welcome email. Turn on with pagesLive.gifts.
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/shared/Header.astro";
+import Footer from "../components/shared/Footer.astro";
+import GiftList from "../components/bundle/GiftList.astro";
+import { settings as s } from "../bundles/current";
+if (!s.pagesLive.gifts) return Astro.redirect("/contributor/");
+---
+<Layout title={`Claim your gifts | ${s.name}`} description="Claim your free gifts." hidden>
+  <main>
+    <div class="ombre">
+      <Header />
+      <div class="wrap intro">
+        <h1>Claim your gifts</h1>
+        <p class="lead">Choose the ones that will help you most right now. Every link works through {s.giftsWorkThrough}.</p>
+      </div>
+    </div>
+    <div class="wrap"><GiftList claim /></div>
+  </main>
+  <Footer />
+</Layout>

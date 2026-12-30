@@ -1,0 +1,14 @@
+---
+// The main button, with the reminder link under it. "href" defaults to the checklist near the end of the page.
+import { showRemind } from "../../bundles/remind";
+import { contributor as c } from "../../bundles/current";
+const { href = "#apply", external = false } = Astro.props;
+---
+<div class="cta when-open">
+  <a class="btn" href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>Submit your resource</a>
+  {showRemind && <a class="later" href="#remind">{c.remindLink}</a>}
+</div>
+<style>
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 12px; width: fit-content; margin-inline: auto; }
+  .later { font-size: 16px; font-weight: 600; }
+</style>

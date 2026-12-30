@@ -1,0 +1,17 @@
+---
+import { Image } from "astro:assets";
+import script from "../../assets/wb-script.png";
+import { contributor as c } from "../../bundles/current";
+---
+<section class="who">
+  <div class="wrap">
+    <div class="note"><h2>{c.whoTitle}</h2>{c.whoNote.map((p) => <p set:html={p} />)}<Image src={script} alt="Whitney Bateson" width={320} /></div>
+  </div>
+</section>
+<style>
+  /* Reads like a letter: one narrow column, signed at the end */
+  .note { max-width: 720px; margin-inline: auto; } h2 { margin-bottom: 24px; }
+  p { font-size: 19px; line-height: 1.7; max-width: none; margin-bottom: 1.05em; }
+  .note :global(img) { width: 165px; height: auto; margin-top: 26px; }
+  @media (max-width: 760px) { h2 { margin-bottom: 18px; } p { font-size: 17px; } }
+</style>

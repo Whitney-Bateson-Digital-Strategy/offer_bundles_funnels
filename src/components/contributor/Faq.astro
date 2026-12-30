@@ -1,0 +1,19 @@
+---
+import { contributor as c } from "../../bundles/current";
+---
+<section class="faq">
+  <div class="wrap grid">
+    <h2>{c.faqTitle}</h2>
+    <div>{c.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+<style>
+  .faq { padding-top: 24px; }
+  .grid { max-width: 896px; } h2 { text-align: center; margin-bottom: 22px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 0; font-weight: 700; font-size: 18px; line-height: 1.4; color: var(--teal); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 27px/1 var(--body); color: var(--coral); }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 0; padding: 0 0 20px; }
+</style>

@@ -1,0 +1,18 @@
+---
+// Where Kit sends people after they sign up. Turn on with pagesLive.thankYou.
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/shared/Header.astro";
+import Footer from "../components/shared/Footer.astro";
+import { settings as s } from "../bundles/current";
+if (!s.pagesLive.thankYou) return Astro.redirect("/contributor/");
+---
+<Layout title={`You're in! | ${s.name}`} description="Check your email for your gifts." hidden>
+  <main class="ombre">
+    <Header />
+    <div class="wrap intro">
+      <h1>You're in!</h1>
+      <p class="lead">Check your inbox for an email from Whitney with the link to all of your gifts. You have until {s.giftsWorkThrough} to claim them.</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>

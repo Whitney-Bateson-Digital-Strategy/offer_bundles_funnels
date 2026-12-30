@@ -1,0 +1,30 @@
+---
+import { contributor as c } from "../../bundles/current";
+// One line icon per stage, in the lime tile style from the SEO services page.
+const icons = [
+  '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 15h8"/>',
+  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
+  '<path d="M3 12 12 3h8v8l-9 9z"/><circle cx="16" cy="8" r="1.4"/>',
+  '<circle cx="8" cy="9" r="3.4"/><circle cx="17" cy="10" r="2.6"/><path d="M2 20c.5-4 3-6 6-6s5.5 2 6 6M16 15.5c3 0 5 1.5 5.500 4.500"/>',
+];
+---
+<section class="stages ombre">
+  <div class="wrap">
+    <div class="top"><h2 set:html={c.stagesTitle} />{c.stagesIntro.map((p) => <p set:html={p} />)}</div>
+    <ol>{c.stages.map((x, i) => <li><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i]} /></span><div><h3>{x.name}</h3><b>{x.text}</b><p>{x.examples}</p></div></li>)}</ol>
+    <div class="pick"><h3>{c.eligibleTitle}</h3><p set:html={c.eligibleText} /><p>{c.notAccepted}</p><p class="ask when-open" set:html={c.notSure} /></div>
+  </div>
+</section>
+<style>
+  .stages { padding-block: 80px 48px; }
+  .top, .pick { max-width: 780px; margin-inline: auto; text-align: center; } .top p, .pick p { margin: 14px auto 0; } .top p { font-size: 19px; }
+  /* A plain list in one white card: every row reads left to right, with a thin line between rows. */
+  ol { list-style: none; max-width: 860px; margin: 38px auto 0; padding: 10px 40px; background: #fff; border-radius: 22px; box-shadow: var(--shadow); }
+  li { display: grid; grid-template-columns: 52px 1fr; gap: 24px; align-items: start; padding: 22px 0; } li + li { border-top: 1px solid var(--line); }
+  .icon { width: 52px; height: 52px; border-radius: 14px; background: var(--lime); color: var(--teal); display: grid; place-items: center; }
+  h3 { line-height: 1.25; } li b { display: block; margin-top: 1px; color: var(--teal); } li p { margin: 5px 0 0; max-width: none; }
+  .pick { max-width: 860px; margin-top: 48px; text-align: left; } .pick p { margin-inline: 0; max-width: none; } .pick h3 { font-size: 30px; line-height: 1.25; } .pick .ask { font-size: 16px; } .ask :global(a) { font-weight: 700; }
+  @media (max-width: 760px) { .stages { padding-block: 56px 36px; } .top p { text-align: left; font-size: 18px; } .pick h3 { font-size: 27px; }
+    ol { padding: 6px 20px; } li { grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 20px 0; } .icon { width: 44px; height: 44px; border-radius: 12px; } }
+</style>

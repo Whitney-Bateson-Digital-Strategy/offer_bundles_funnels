@@ -1,0 +1,17 @@
+---
+import Cta from "./Cta.astro";
+import { settings as s, contributor as c } from "../../bundles/current";
+---
+<section class="ombre">
+  <div class="wrap center">
+    <img class="flower" src={s.art.flower} alt="" width="74" height="74" />
+    <p class="who">{c.quoteIntro}</p>
+    <blockquote>“{c.bigQuote}”</blockquote>
+    <Cta />
+  </div>
+</section>
+<style>
+  .flower { margin: 0 auto 22px; }
+  blockquote { margin: 0 auto 30px; max-width: 21em; font: italic 400 clamp(27px, 3.3vw, 42px)/1.36 var(--display); font-variant-numeric: lining-nums; color: var(--teal); text-wrap: balance; }
+  .who { font-weight: 600; margin-bottom: 12px; }
+</style>

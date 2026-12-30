@@ -1,0 +1,40 @@
+---
+import { showRemind } from "../../bundles/remind";
+import { settings as s, contributor as c } from "../../bundles/current";
+---
+{showRemind && (
+  <section class="remind when-open" id="remind">
+    <div class="dots" style={`background-image:url("${s.art.dotsPeach}")`}></div>
+    <div class="wrap">
+      <div class="box">
+        <div><h2 set:html={c.remindTitle} /><p>{c.remindText}</p></div>
+        <form action={s.forms.remind || undefined} method="post" data-off={s.forms.remind ? undefined : ""}>
+          <label>First name <input name="fields[first_name]" autocomplete="given-name" required /></label>
+          <label>Email <input type="email" name="email_address" autocomplete="email" required /></label>
+          <button class="btn">{c.remindButton}</button>
+          <p class="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+)}
+<script>
+  // Preview only: the form has nowhere to send names yet, so it says so.
+  const off = document.querySelector<HTMLFormElement>("form[data-off]");
+  off?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    off.querySelector(".status")!.textContent = "This is a preview, so your name wasn't saved.";
+  });
+</script>
+<style>
+  .remind { position: relative; padding-block: 84px; } .remind .wrap { position: relative; }
+  /* The peach dots, lightened, with a soft fade in from the white section above */
+  .dots { position: absolute; inset: 0; background-size: cover; background-position: 0 50%; }
+  .dots::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff, #ffffff73 90px); }
+  .box { max-width: 860px; margin-inline: auto; text-align: center; background: #fff; box-shadow: var(--shadow); border-radius: 22px; padding: 46px 58px; }
+  h2 { font-size: 36px; } .box p { margin: 12px auto 0; }
+  form { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; text-align: left; } .status { grid-column: 1 / -1; } label { display: grid; gap: 4px; font-weight: 700; font-size: 16px; }
+  input { width: 100%; font: 17px var(--body); padding: 12px 14px; border: 1px solid var(--teal); border-radius: 8px; background: #fff; color: var(--ink); }
+  .box .status { margin: 0; font-size: 15px; } .status:empty { display: none; }
+  @media (max-width: 900px) { .remind { padding-block: 64px 56px; } .box { padding: 32px 24px; } form { grid-template-columns: 1fr; } h2 { font-size: 30px; } }
+</style>

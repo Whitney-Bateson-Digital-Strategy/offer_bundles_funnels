@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/contributor/Hero.astro";
+import Who from "../components/contributor/Who.astro";
+import Past from "../components/contributor/Past.astro";
+import Benefits from "../components/contributor/Benefits.astro";
+import Results from "../components/contributor/Results.astro";
+import Stages from "../components/contributor/Stages.astro";
+import How from "../components/contributor/How.astro";
+import Extras from "../components/contributor/Extras.astro";
+import Sponsor from "../components/contributor/Sponsor.astro";
+import Host from "../components/contributor/Host.astro";
+import Faq from "../components/contributor/Faq.astro";
+import Apply from "../components/contributor/Apply.astro";
+import Remind from "../components/contributor/Remind.astro";
+import Footer from "../components/shared/Footer.astro";
+import { settings as s } from "../bundles/current";
+const closes = s.submissionsClose;
+---
+<Layout title={`Become a contributor | ${s.name}`} description={`Share a digital product in the ${s.name}, ${s.bundleDates}, and grow your email list. Submit yours by ${s.deadlineShort}.`}>
+  <script slot="head" is:inline define:vars={{ closes }}>
+    // Switches the page to its closed version at the deadline. Add ?preview=closed to see it early.
+    const p = new URLSearchParams(location.search).get("preview");
+    if (p === "closed" || (p !== "open" && Date.now() > Date.parse(closes))) document.documentElement.classList.add("closed");
+  </script>
+  <main>
+    <Hero /><Who /><Stages /><Benefits /><Past /><Results /><How /><Extras /><Sponsor /><Host /><Faq /><Apply /><Remind />
+  </main>
+  <Footer />
+</Layout>
