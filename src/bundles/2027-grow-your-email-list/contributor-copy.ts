@@ -13,7 +13,7 @@ export const contributor = {
   // The row of important dates under the hero. Keep these in step with the timeline further down.
   dates: [
     { when: "January 29", what: "Submissions close at 11:59 PM ET" },
-    { when: "February 15–19", what: "Give your list a heads-up (optional)" },
+    { when: "February 15–19", what: "Mention the bundle in a P.S. to your list" },
     { when: "February 22–28", what: "Bundle week: send one email and share one post" },
     { when: "March 28", what: "Last day your resource needs to be available" },
   ],
@@ -70,14 +70,14 @@ export const contributor = {
   howIntro: "<b>Share a digital product you already sell for $10 to $100, and keep it available through March 28.</b> We'll give you all the swipe copy and graphics you need, and we run Meta ads to the bundle so even more people find your resource and sign up for it.",
   needsIntro: "Here's all we ask you to do to help share it:",
   needs: [
-    { title: "Add a P.S. (optional)", text: "to an email you're already sending the week before, February 15–19" },
+    { title: "Add a P.S. to one email", text: "you're already sending the week before the bundle, February 15–19" },
     { title: "Send one email", text: "to your list about the bundle during bundle week, February 22–28" },
     { title: "Share one social media post", text: "about the bundle during bundle week, February 22–28" },
   ],
   whenTitle: "Important dates",
   timeline: [
     { when: "Friday, January 29", title: "Submissions close", text: `<a class="form-link" href="${s.forms.contributor}" target="_blank" rel="noopener">Fill out the form</a> by 11:59 PM ET. <b>There's just one form, and no second step after it,</b> so have everything on the <a href="#apply">checklist</a> ready. We'll email you within 2 to 3 business days to let you know if you're in.` },
-    { when: "February 15–19", title: "Give your list a heads-up", text: "You'll have your swipe copy and graphics from us by now. If you'd like to add the optional P.S., this is the week to do it." },
+    { when: "February 15–19", title: "Give your list a heads-up", text: "You'll have your swipe copy and graphics from us by now. Mention the bundle in a P.S. to an email you're already sending this week." },
     { when: "February 22–28", title: "It's bundle week! 🎉", text: "Send your email and share your post. We'll be promoting the bundle and running Meta ads, too. Everyone who claims your resource joins your email list." },
     { when: "Sunday, March 28", title: "Last day to claim resources", text: "Keep your link or coupon code live until then. This is also a great time to introduce yourself to your new subscribers." },
   ],
