@@ -48,8 +48,8 @@ export const settings = {
     contributorEmbed: "https://airtable.com/embed/appybPZb99OLvkCZm/pag58A4vng1Fxy2m6/form",
     // Kit form action for the public sign-up page, e.g. https://app.kit.com/forms/0000000/subscriptions
     signup: "",
-    // Kit form action for "Remind me". While this is empty, the reminder box is hidden on the live site.
-    remind: "",
+    // Kit form action for "Remind me" (Kit form 10406824). If this is empty, the reminder box is hidden on the live site.
+    remind: "https://app.kit.com/forms/10406824/subscriptions",
   },
 
   sponsor: {

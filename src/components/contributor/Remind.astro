@@ -1,6 +1,7 @@
 ---
 import { showRemind } from "../../bundles/remind";
 import { settings as s, contributor as c } from "../../bundles/current";
+const preview = import.meta.env.PUBLIC_PREVIEW === "1";
 ---
 {showRemind && (
   <section class="remind when-open" id="remind">
@@ -8,22 +9,40 @@ import { settings as s, contributor as c } from "../../bundles/current";
     <div class="wrap">
       <div class="box">
         <div><h2 set:html={c.remindTitle} /><p>{c.remindText}</p></div>
-        <form action={s.forms.remind || undefined} method="post" data-off={s.forms.remind ? undefined : ""}>
+        <form action={s.forms.remind || undefined} method="post" data-preview={preview ? "" : undefined}>
           <label>First name <input name="fields[first_name]" autocomplete="given-name" required /></label>
           <label>Email <input type="email" name="email_address" autocomplete="email" required /></label>
           <button class="btn">{c.remindButton}</button>
-          <p class="status" role="status"></p>
+          <p class="status" role="alert"></p>
         </form>
+        <p class="done" role="status" tabindex="-1" hidden set:html={c.remindDone} />
       </div>
     </div>
   </section>
 )}
 <script>
-  // Preview only: the form has nowhere to send names yet, so it says so.
-  const off = document.querySelector<HTMLFormElement>("form[data-off]");
-  off?.addEventListener("submit", (e) => {
+  // Sends the form to Kit without leaving the page, then shows the success message.
+  // If that can't work (a blocked request, no JavaScript), the form posts to Kit the regular way.
+  const form = document.querySelector<HTMLFormElement>("#remind form");
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    off.querySelector(".status")!.textContent = "This is a preview, so your name wasn't saved.";
+    const button = form.querySelector("button")!;
+    const status = form.querySelector(".status")!;
+    const done = document.querySelector<HTMLElement>("#remind .done")!;
+    const finish = () => { form.hidden = true; done.hidden = false; done.focus(); };
+    if ("preview" in form.dataset) return finish(); // the preview shows the message but doesn't save anyone
+    status.textContent = "";
+    button.disabled = true;
+    try {
+      const reply = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+      const data = await reply.json();
+      if (data.status === "success") return finish();
+      if (data.status === "quarantined" && data.url) return location.assign(data.url); // Kit wants to check it's a person
+      status.textContent = data.errors?.messages?.join(" ") || "Something went wrong. Please check your email address and try again.";
+    } catch {
+      return form.submit();
+    }
+    button.disabled = false;
   });
 </script>
 <style>
@@ -36,5 +55,7 @@ import { settings as s, contributor as c } from "../../bundles/current";
   form { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; text-align: left; } .status { grid-column: 1 / -1; } label { display: grid; gap: 4px; font-weight: 700; font-size: 16px; }
   input { width: 100%; font: 17px var(--body); padding: 12px 14px; border: 1px solid var(--teal); border-radius: 8px; background: #fff; color: var(--ink); }
   .box .status { margin: 0; font-size: 15px; } .status:empty { display: none; }
+  form[hidden], .done[hidden] { display: none; } .box .done { margin-top: 24px; padding: 18px 24px; border-radius: 14px; background: var(--lime); max-width: none; } .done:focus { outline: none; }
+  button:disabled { opacity: .6; cursor: wait; }
   @media (max-width: 900px) { .remind { padding-block: 64px 56px; } .box { padding: 32px 24px; } form { grid-template-columns: 1fr; } h2 { font-size: 30px; } }
 </style>

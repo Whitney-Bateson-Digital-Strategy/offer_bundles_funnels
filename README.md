@@ -28,7 +28,7 @@ A page that's off sends visitors to `/contributor/`.
 ## Common changes
 
 - **Sponsors sold out:** set `sponsor.open` to `false`.
-- **Reminder list:** make a form in Kit, then put its address in `forms.remind`. The "Remind me" box stays hidden on the live site until you do.
+- **Reminder list:** the "Remind me" box sends names to the Kit form in `forms.remind`. For a new bundle, make a new form in Kit and put its address there. If it's empty, the box is hidden. The success message is `remindDone` in the copy file.
 - **Contributor headshots:** the row at the top shows every photo in `src/assets/faces/`. To remove someone, delete their photo.
 - **Deadline:** the contributor page closes itself at `submissionsClose`. If you extend it, change `deadline` and `deadlineShort` too. Add `?preview=closed` to the address to see the closed version.
 - **Next bundle:** copy the 2027 folder, rename it, update it, then change the line in `current.ts`. Tag the last version of the old bundle in GitHub first.

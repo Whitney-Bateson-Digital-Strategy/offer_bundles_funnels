@@ -139,6 +139,8 @@ export const contributor = {
   remindLink: "Send me a reminder instead",
   remindTitle: "Busy right now?<br />We get it!",
   remindText: `We'd love to have your resource as soon as you're able to send it, but we also know how much you have going on. Add your name to the list, and we'll be sure to remind you before submissions close on ${s.deadlineShort}.`,
+  // Same words as the success message in the Kit form
+  remindDone: "<b>You're on the list!</b> We'll send you a reminder before submissions close on Friday, January 29. Now go enjoy one less thing to remember. 😊",
   remindButton: "Remind me",
   // Everything here comes from the Airtable form. Update both together.
   checklistTitle: "Get these ready first",
