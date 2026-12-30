@@ -150,6 +150,9 @@ export const contributor = {
     "<b>Your headshot, title and short bio,</b> the way you'd like them to show up on the bundle page",
     "<b>Your website link and email list size.</b> A rough estimate is fine!",
   ],
+  // Under the embedded form on computers. Phones skip the embed, so their button opens the form instead.
+  formTrouble: "Form not loading, or want more room?",
+  formLink: "Open it in a new tab",
   afterTitle: "What happens next",
   afterText: "We'll test your link and review your resource, then email you within 2 to 3 business days to let you know if it's been accepted. Your coupon code or opt-in page needs to stay live from the day you submit through March 28.",
 };
