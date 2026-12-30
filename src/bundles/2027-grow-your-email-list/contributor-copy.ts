@@ -135,9 +135,13 @@ export const contributor = {
     { q: "Can I change something after I submit?", a: `Of course. Email us at ${s.email} and we'll update it for you.` },
   ],
 
-  closingTitle: "Let's grow our <em>email lists together!</em>",
-  closingText: "If you've created something that could help a business owner start their list, email it more often or turn subscribers into clients, I'd love to invite you to this bundle!",
-  closingDeadline: `Submissions close ${s.deadline}.`,
+  closingTitle: "I'd love to see your name in this year's bundle!",
+  closingText: [
+    "I'm looking forward to bringing together another group of talented business owners who believe in sharing what they know and helping others grow.",
+    "<b>If that sounds like you, let's do this together!</b>",
+  ],
+  closingButton: "Apply to contribute",
+  closingDeadline: `Applications close ${s.deadline}.`,
   remindLink: "Send me a reminder instead",
   remindTitle: "Busy right now?<br />We get it!",
   remindText: `We'd love to have your resource as soon as you're able to send it, but we also know how much you have going on. Add your name to the list, and we'll be sure to remind you before submissions close on ${s.deadlineShort}.`,
